@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-01-26T12:34:56Z",
+  "data_source": "Vienna Emergency Services GPS Tracking",
+  "vehicles": [
+    {
+      "id": "ambulance_001",
+      "lat": 48.2090,
+      "lon": 16.3738,
+      "speed": 15.5,
+      "heading": 45,
+      "type": "ambulance",
+      "status": "responding"
+    },
+    {
+      "id": "ambulance_002",
+      "lat": 48.2080,
+      "lon": 16.3750,
+      "speed": 12.3,
+      "heading": 90,
+      "type": "ambulance",
+      "status": "responding"
+    },
+    {
+      "id": "ambulance_003",
+      "lat": 48.2070,
+      "lon": 16.3745,
+      "speed": 8.1,
+      "heading": 180,
+      "type": "ambulance",
+      "status": "on_scene"
+    },
+    {
+      "id": "car_001",
+      "lat": 48.2050,
+      "lon": 16.3700,
+      "speed": 8.5,
+      "heading": 0,
+      "type": "car",
+      "status": "normal"
+    },
+    {
+      "id": "car_002",
+      "lat": 48.2100,
+      "lon": 16.3800,
+      "speed": 10.2,
+      "heading": 270,
+      "type": "car",
+      "status": "normal"
+    },
+    {
+      "id": "car_003",
+      "lat": 48.2110,
+      "lon": 16.3720,
+      "speed": 7.8,
+      "heading": 135,
+      "type": "car",
+      "status": "normal"
+    }
+  ]
+}

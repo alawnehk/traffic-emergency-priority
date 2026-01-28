@@ -1,0 +1,7 @@
+vehicle_id,latitude,longitude,speed,heading,type,status
+ambulance_001,48.2090,16.3738,15.5,45,ambulance,responding
+ambulance_002,48.2080,16.3750,12.3,90,ambulance,responding
+ambulance_003,48.2070,16.3745,8.1,180,ambulance,on_scene
+car_001,48.2050,16.3700,8.5,0,car,normal
+car_002,48.2100,16.3800,10.2,270,car,normal
+car_003,48.2110,16.3720,7.8,135,car,normal

@@ -1,0 +1,118 @@
+🎯 QUICK DASHBOARD SETUP - 3 Simple Steps
+═══════════════════════════════════════════════════════════════
+
+STEP 1️⃣  - Run Main System (PowerShell Window 1)
+───────────────────────────────────────────────────────────────
+cd e:\Traffic
+python SUMO_TRAFFIC_INTEGRATION.py --mode headless --steps 10000
+
+Wait for: ✅ SUMO started successfully
+
+🔴 Keep this window OPEN!
+
+═══════════════════════════════════════════════════════════════
+
+STEP 2️⃣  - Start Web Server (PowerShell Window 2 - NEW)
+───────────────────────────────────────────────────────────────
+cd e:\Traffic
+python -m http.server 8080
+
+You'll see: Serving HTTP on 0.0.0.0 port 8080
+
+🔴 Keep this window OPEN!
+
+═══════════════════════════════════════════════════════════════
+
+STEP 3️⃣  - Open Dashboard (Browser)
+───────────────────────────────────────────────────────────────
+Go to: http://localhost:8080/mvp_dashboard.html
+
+✨ Done! Watch the dashboard update in real-time!
+
+═══════════════════════════════════════════════════════════════
+
+WHAT YOU'LL SEE:
+
+📊 Live Data Updates Every Second:
+├─ 🟢 System Status (Running: Yes/No)
+├─ 🚦 Traffic Lights (Current phase & time)
+├─ 🚑 Ambulances (Location, speed, status)
+├─ 📊 Statistics (Delays, wait times, success rate)
+└─ 📈 Charts (Real-time graphs)
+
+═══════════════════════════════════════════════════════════════
+
+KEY METRICS TO WATCH:
+
+✅ Good Performance:
+   • Success Rate: > 90%
+   • Ambulance Delay: < 15 seconds
+   • Average Wait Time: < 60 seconds
+
+⚠️  Warning Zone:
+   • Success Rate: 70-90%
+   • Ambulance Delay: 15-30 seconds
+   • Average Wait Time: 60-120 seconds
+
+❌ Critical:
+   • Success Rate: < 70%
+   • Ambulance Delay: > 30 seconds
+   • Average Wait Time: > 120 seconds
+
+═══════════════════════════════════════════════════════════════
+
+TROUBLESHOOTING:
+
+❌ No data showing?
+   1. Check if SUMO is running (Window 1)
+   2. Check if web server is running (Window 2)
+   3. Press F5 to refresh page
+   4. Check browser console (F12) for errors
+
+❌ Data not updating?
+   1. Press F5 to refresh
+   2. Check if SUMO is still running
+   3. Wait a few seconds for data to accumulate
+
+═══════════════════════════════════════════════════════════════
+
+TIPS & TRICKS:
+
+💡 Full Screen View: Press F11
+💡 Refresh Page: Press F5
+💡 Developer Tools: Press F12
+💡 Save Screenshot: Use Print Screen
+💡 Close Properly: Ctrl+C in each window
+
+═══════════════════════════════════════════════════════════════
+
+EXAMPLE DATA INTERPRETATION:
+
+Ambulance at Distance: 80 m
+├─ Status: 🟡 Priority Active ← Highest priority!
+├─ Speed: 12 m/s
+└─ Effect: Traffic light turns GREEN automatically
+
+Traffic Light B1:
+├─ Current Phase: 0 (North-South)
+├─ Duration: 42 sec
+└─ Time Remaining: 18 sec
+
+Statistics Summary:
+├─ Total Vehicles: 52
+├─ Total Stops: 245
+├─ Ambulance Delay: 8 sec (Great! ✅)
+└─ Success Rate: 95% (Excellent! ✅)
+
+═══════════════════════════════════════════════════════════════
+
+READY? LET'S GO! 🚀
+
+1. Open PowerShell
+2. Run Step 1️⃣
+3. Open another PowerShell
+4. Run Step 2️⃣
+5. Open Browser
+6. Go to Step 3️⃣
+
+═══════════════════════════════════════════════════════════════

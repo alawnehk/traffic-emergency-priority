@@ -1,0 +1,90 @@
+{
+  "network_name": "Vienna Downtown Intersections",
+  "coordinate_system": "WGS84",
+  "intersections": {
+    "B1": {
+      "name": "Stephansplatz B1",
+      "latitude": 48.2081,
+      "longitude": 16.3738,
+      "lanes": {
+        "top1B1_0": {
+          "name": "North to B1 - Lane 0",
+          "direction": "SOUTH",
+          "lat": 48.2090,
+          "lon": 16.3738,
+          "length": 150.0
+        },
+        "top1B1_1": {
+          "name": "North to B1 - Lane 1",
+          "direction": "SOUTH",
+          "lat": 48.2090,
+          "lon": 16.3743,
+          "length": 150.0
+        },
+        "A1B1_0": {
+          "name": "West to B1 - Lane 0",
+          "direction": "EAST",
+          "lat": 48.2081,
+          "lon": 16.3650,
+          "length": 140.0
+        },
+        "A1B1_1": {
+          "name": "West to B1 - Lane 1",
+          "direction": "EAST",
+          "lat": 48.2086,
+          "lon": 16.3650,
+          "length": 140.0
+        },
+        "B1B0_0": {
+          "name": "B1 to B0 - Lane 0",
+          "direction": "SOUTH",
+          "lat": 48.2081,
+          "lon": 16.3738,
+          "length": 200.0
+        },
+        "B1right1_0": {
+          "name": "B1 to East - Lane 0",
+          "direction": "EAST",
+          "lat": 48.2081,
+          "lon": 16.3738,
+          "length": 180.0
+        }
+      }
+    },
+    "B2": {
+      "name": "Graben B2",
+      "latitude": 48.2100,
+      "longitude": 16.3800,
+      "lanes": {
+        "top2B2_0": {
+          "name": "North to B2 - Lane 0",
+          "direction": "SOUTH",
+          "lat": 48.2120,
+          "lon": 16.3800,
+          "length": 160.0
+        },
+        "A2B2_0": {
+          "name": "West to B2 - Lane 0",
+          "direction": "EAST",
+          "lat": 48.2100,
+          "lon": 16.3700,
+          "length": 150.0
+        }
+      }
+    }
+  },
+  "traffic_light_phases": {
+    "B1": {
+      "normal_phase": 2,
+      "emergency_phase": 0,
+      "phase_duration": 30,
+      "yellow_time": 3
+    },
+    "B2": {
+      "normal_phase": 1,
+      "emergency_phase": 0,
+      "phase_duration": 35,
+      "yellow_time": 3
+    }
+  }
+}

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Priority System - MVP Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .status-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .status-value {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .running {
+            color: #27ae60;
+        }
+
+        .stopped {
+            color: #e74c3c;
+        }
+
+        .warning {
+            color: #f39c12;
+        }
+
+        .vehicles-list {
+            list-style: none;
+        }
+
+        .vehicle-item {
+            padding: 10px;
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            margin-bottom: 8px;
+            border-radius: 3px;
+        }
+
+        .vehicle-id {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .vehicle-status {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+
+        .status-idle {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-responding {
+            background: #fff3e0;
+            color: #e65100;
+            animation: pulse 1s infinite;
+        }
+
+        .status-onscene {
+            background: #fce4ec;
+            color: #c2185b;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .logs {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 2px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .log-time {
+            color: #888;
+        }
+
+        .log-success {
+            color: #00ff00;
+        }
+
+        .log-warning {
+            color: #ffaa00;
+        }
+
+        .log-error {
+            color: #ff4444;
+        }
+
+        .grid-full {
+            grid-column: 1 / -1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stat-box {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 3px;
+            margin-bottom: 15px;
+        }
+
+        .info-box p {
+            color: #1565c0;
+            margin: 5px 0;
+            font-size: 0.95em;
+        }
+
+        .refresh-btn {
+            float: right;
+            padding: 5px 10px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚑 Emergency Priority System</h1>
+            <p class="subtitle">Real-Time Ambulance Response & Traffic Light Management</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- System Status -->
+            <div class="card">
+                <h2>System Status</h2>
+                <div class="status">
+                    <span class="status-label">API Server</span>
+                    <span class="status-value running" id="api-status">● Offline</span>
+                </div>
+                <div class="status">
+                    <span class="status-label">Priority System</span>
+                    <span class="status-value running" id="priority-status">● Offline</span>
+                </div>
+                <div class="status">
+                    <span class="status-label">Mock App</span>
+                    <span class="status-value running" id="mock-status">● Offline</span>
+                </div>
+                <button class="btn-primary" onclick="checkStatus()" style="width: 100%; margin-top: 10px;">Check Status</button>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="card">
+                <h2>Fleet Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-number" id="total-vehicles">0</div>
+                        <div class="stat-label">Total Vehicles</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="ambulances">0</div>
+                        <div class="stat-label">Ambulances</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="priorities">0</div>
+                        <div class="stat-label">Active Priorities</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vehicle Tracking -->
+            <div class="card grid-full">
+                <h2>Vehicle Tracking</h2>
+                <button class="refresh-btn btn-primary" onclick="refreshVehicles()" style="margin-bottom: 10px;">Refresh</button>
+                <ul class="vehicles-list" id="vehicles-list">
+                    <li class="vehicle-item">No vehicles detected</li>
+                </ul>
+            </div>
+
+            <!-- Scenarios -->
+            <div class="card">
+                <h2>Run Scenarios</h2>
+                <div class="info-box">
+                    <p>Select a scenario to test the system:</p>
+                </div>
+                <button class="btn-primary" onclick="runScenario('accident')" style="width: 100%; margin-bottom: 8px;">🚗 Traffic Accident</button>
+                <button class="btn-primary" onclick="runScenario('multiple')" style="width: 100%; margin-bottom: 8px;">📞 Multiple Calls</button>
+                <button class="btn-primary" onclick="runScenario('rush')" style="width: 100%; margin-bottom: 8px;">🚨 Rush Hour</button>
+                <button class="btn-primary" onclick="runScenario('major')" style="width: 100%; margin-bottom: 8px;">⚠️ Major Incident</button>
+            </div>
+
+            <!-- Controls -->
+            <div class="card">
+                <h2>System Controls</h2>
+                <div class="info-box">
+                    <p>Manage the system:</p>
+                </div>
+                <button class="btn-primary" onclick="startSystem()" style="width: 100%; margin-bottom: 8px;">▶️ Start System</button>
+                <button class="btn-danger" onclick="stopSystem()" style="width: 100%; margin-bottom: 8px;">⏹️ Stop System</button>
+                <button class="btn-primary" onclick="clearVehicles()" style="width: 100%;">🗑️ Clear Vehicles</button>
+            </div>
+
+            <!-- System Logs -->
+            <div class="card grid-full">
+                <h2>System Logs</h2>
+                <button class="refresh-btn btn-primary" onclick="refreshLogs()">Refresh</button>
+                <div class="logs" id="logs">
+                    <div class="log-entry">
+                        <span class="log-time">[00:00:00]</span>
+                        <span class="log-success"> System ready</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer style="text-align: center; color: white; margin-top: 30px; padding: 20px;">
+            <p>Emergency Vehicle Priority System - MVP Dashboard</p>
+            <p style="font-size: 0.9em; opacity: 0.8;">API Server: <a href="http://localhost:5000" target="_blank" style="color: #87ceeb;">http://localhost:5000</a></p>
+        </footer>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        let lastLogCount = 0;
+
+        // Check system status
+        async function checkStatus() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                if (response.ok) {
+                    document.getElementById('api-status').textContent = '● Online';
+                    document.getElementById('api-status').className = 'status-value running';
+                    addLog('API Server is online', 'success');
+                } else {
+                    throw new Error('API returned non-OK status');
+                }
+            } catch (error) {
+                document.getElementById('api-status').textContent = '● Offline';
+                document.getElementById('api-status').className = 'status-value stopped';
+                addLog('API Server is offline: ' + error.message, 'error');
+            }
+        }
+
+        // Refresh vehicle list
+        async function refreshVehicles() {
+            try {
+                const response = await fetch(`${API_BASE}/vehicles`);
+                const data = await response.json();
+                
+                const vehiclesList = document.getElementById('vehicles-list');
+                const vehicles = data.vehicles || {};
+                
+                if (Object.keys(vehicles).length === 0) {
+                    vehiclesList.innerHTML = '<li class="vehicle-item">No vehicles detected</li>';
+                    return;
+                }
+
+                vehiclesList.innerHTML = Object.entries(vehicles).map(([id, vehicle]) => {
+                    const statusClass = vehicle.status === 'idle' ? 'status-idle' : 
+                                      vehicle.status === 'responding' ? 'status-responding' : 'status-onscene';
+                    return `
+                        <li class="vehicle-item">
+                            <span class="vehicle-id">${id}</span>
+                            <span class="vehicle-status ${statusClass}">${vehicle.status.toUpperCase()}</span>
+                            <br/>
+                            <small>Speed: ${vehicle.speed.toFixed(1)} m/s | Pos: ${vehicle.latitude.toFixed(4)}, ${vehicle.longitude.toFixed(4)}</small>
+                        </li>
+                    `;
+                }).join('');
+
+                // Update stats
+                document.getElementById('total-vehicles').textContent = Object.keys(vehicles).length;
+                const ambulances = Object.values(vehicles).filter(v => v.type === 'ambulance').length;
+                document.getElementById('ambulances').textContent = ambulances;
+
+                addLog(`Updated vehicle list: ${Object.keys(vehicles).length} vehicles`, 'success');
+            } catch (error) {
+                addLog('Failed to fetch vehicles: ' + error.message, 'error');
+            }
+        }
+
+        // Run scenario
+        function runScenario(scenario) {
+            addLog(`Running scenario: ${scenario}`, 'warning');
+            alert(`Scenario '${scenario}' would start in a new terminal.\nRun: python emergency_scenarios.py ${scenario}`);
+        }
+
+        // Clear all vehicles
+        async function clearVehicles() {
+            try {
+                const response = await fetch(`${API_BASE}/vehicles/clear`, { method: 'POST' });
+                if (response.ok) {
+                    addLog('All vehicles cleared', 'success');
+                    refreshVehicles();
+                }
+            } catch (error) {
+                addLog('Failed to clear vehicles: ' + error.message, 'error');
+            }
+        }
+
+        // System controls
+        function startSystem() {
+            addLog('Starting system...', 'warning');
+            alert('Run: python mvp_launcher.py accident');
+        }
+
+        function stopSystem() {
+            addLog('Stopping system...', 'warning');
+            alert('Press Ctrl+C in running terminals to stop');
+        }
+
+        // Add log entry
+        function addLog(message, type = 'info') {
+            const logs = document.getElementById('logs');
+            const timestamp = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = `log-entry log-${type}`;
+            entry.innerHTML = `<span class="log-time">[${timestamp}]</span> ${message}`;
+            logs.appendChild(entry);
+            logs.scrollTop = logs.scrollHeight;
+        }
+
+        function refreshLogs() {
+            addLog('Logs refreshed', 'info');
+        }
+
+        // Auto-refresh every 5 seconds
+        setInterval(checkStatus, 5000);
+        setInterval(refreshVehicles, 5000);
+
+        // Initial check
+        window.addEventListener('load', () => {
+            checkStatus();
+            refreshVehicles();
+            addLog('Dashboard loaded', 'success');
+        });
+    </script>
+</body>
+</html>

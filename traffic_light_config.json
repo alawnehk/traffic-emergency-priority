@@ -1,0 +1,152 @@
+{
+  "comment": "🚦 Traffic Light System Configuration | إعدادات نظام الإشارات المرورية",
+  
+  "controller_type": "rest_api",
+  "description": "Type of traffic signal system: 'rest_api' for modern systems, 'modbus' for legacy",
+  
+  "rest_api": {
+    "url": "http://localhost:8000/api",
+    "description": "Replace with your actual traffic management system API URL",
+    "examples": [
+      "http://192.168.1.10:8080/api/traffic",
+      "https://traffic-api.city.gov/v2",
+      "http://scats-system.local:9090/api"
+    ],
+    "api_key": "demo-key",
+    "api_key_description": "API authentication key - replace with actual",
+    "timeout": 5,
+    "retry_attempts": 3,
+    "retry_delay": 1
+  },
+  
+  "modbus": {
+    "host": "192.168.1.100",
+    "host_description": "IP address of Modbus TCP server",
+    "port": 502,
+    "port_description": "Modbus port (default 502)",
+    "slave_id": 1,
+    "slave_id_description": "Modbus slave unit ID",
+    "timeout": 5
+  },
+  
+  "signals": {
+    "B0": {
+      "name": "North-South Main Junction",
+      "description": "Primary N-S intersection",
+      "latitude": 48.2081,
+      "longitude": 16.3738,
+      "location_name": "Downtown Center",
+      "priority_duration": 30,
+      "priority_duration_comment": "Seconds to grant priority when ambulance detected",
+      "green_phases": {
+        "north": 0,
+        "south": 0,
+        "east": 1,
+        "west": 1
+      },
+      "modbus_registers": {
+        "phase_register": 100,
+        "phase_register_comment": "Modbus register for phase control",
+        "status_register": 200
+      },
+      "enabled": true
+    },
+    
+    "B1": {
+      "name": "East-West Main Junction",
+      "description": "Primary E-W intersection",
+      "latitude": 48.2090,
+      "longitude": 16.3745,
+      "location_name": "Hospital Approach",
+      "priority_duration": 35,
+      "priority_duration_comment": "Longer priority for hospital access",
+      "green_phases": {
+        "north": 1,
+        "south": 1,
+        "east": 0,
+        "west": 0
+      },
+      "modbus_registers": {
+        "phase_register": 101,
+        "status_register": 201
+      },
+      "enabled": true
+    },
+    
+    "A0": {
+      "name": "Corner Junction 1",
+      "description": "Secondary intersection",
+      "latitude": 48.2070,
+      "longitude": 16.3730,
+      "location_name": "Industrial Area",
+      "priority_duration": 25,
+      "green_phases": {
+        "north": 0,
+        "south": 0,
+        "east": 1,
+        "west": 1
+      },
+      "modbus_registers": {
+        "phase_register": 102,
+        "status_register": 202
+      },
+      "enabled": true
+    },
+    
+    "A1": {
+      "name": "Corner Junction 2",
+      "description": "Secondary intersection",
+      "latitude": 48.2100,
+      "longitude": 16.3750,
+      "location_name": "Residential Area",
+      "priority_duration": 25,
+      "green_phases": {
+        "north": 1,
+        "south": 1,
+        "east": 0,
+        "west": 0
+      },
+      "modbus_registers": {
+        "phase_register": 103,
+        "status_register": 203
+      },
+      "enabled": true
+    }
+  },
+  
+  "priority_settings": {
+    "lookahead_distance": 200.0,
+    "lookahead_distance_comment": "Distance in meters for early ambulance detection",
+    "priority_timeout": 60,
+    "priority_timeout_comment": "Max seconds to maintain priority (safety)",
+    "speed_multiplier": 3.0,
+    "speed_multiplier_comment": "Calculate lookahead as: base + (speed * multiplier)",
+    "base_lookahead": 100.0,
+    "max_lookahead": 200.0,
+    "min_lookahead": 50.0
+  },
+  
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file": "ambulance_priority.log",
+    "console": true
+  },
+  
+  "monitoring": {
+    "enabled": true,
+    "dashboard_port": 8080,
+    "update_interval": 2,
+    "update_interval_comment": "Seconds between dashboard updates",
+    "history_limit": 100
+  },
+  
+  "safety": {
+    "max_priority_per_signal": 1,
+    "max_priority_per_signal_comment": "Prevent multiple simultaneous priorities",
+    "require_signal_confirmation": true,
+    "require_signal_confirmation_comment": "Verify signal accepted priority before proceeding",
+    "fallback_to_normal": true,
+    "fallback_to_normal_comment": "Return to normal phase if priority fails"
+  }
+}

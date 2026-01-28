@@ -1,0 +1,50 @@
+<routes>
+
+    <!-- ========================= -->
+    <!-- Vehicle types (TOP PART) -->
+    <!-- ========================= -->
+
+    <vType id="car"
+           accel="2.6"
+           decel="4.5"
+           maxSpeed="13.9"
+           length="5"/>
+
+    <vType id="ambulance"
+           accel="3.5"
+           decel="6.0"
+           maxSpeed="25"
+           length="6"
+           color="1,0,0"
+           vClass="emergency"/>
+
+    <!-- ========================= -->
+    <!-- Routes (MIDDLE PART)     -->
+    <!-- ========================= -->
+
+    <!-- North -> South -->
+    <route id="north_south" edges="top1B1 B1B0"/>
+
+    <!-- West -> East -->
+    <route id="west_east" edges="A1B1 B1right1"/>
+
+    <!-- ========================= -->
+    <!-- Vehicles (BOTTOM PART)   -->
+    <!-- ========================= -->
+
+    <!-- Normal cars -->
+    <vehicle id="car_1" type="car" route="north_south" depart="0"/>
+    <vehicle id="car_2" type="car" route="west_east"   depart="2"/>
+    <vehicle id="car_3" type="car" route="north_south" depart="4"/>
+    <vehicle id="car_4" type="car" route="west_east"   depart="6"/>
+
+    <!-- Ambulance -->
+    <!-- سيارات إسعاف متعددة -->
+<!-- إسعاف من الشمال -->
+<vehicle id="amb_N" type="ambulance" route="north_south" depart="6"/>
+
+<!-- إسعاف من الشرق -->
+<vehicle id="amb_E" type="ambulance" route="west_east" depart="8"/>
+
+
+</routes>

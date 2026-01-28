@@ -1,0 +1,44 @@
+# Traffic Emergency Priority System - Python Dependencies
+# نظام أولوية الإسعاف المروري - متطلبات بايثون
+
+# Core Dependencies
+requests>=2.28.0           # HTTP library for REST API calls
+pymodbus>=2.5.0            # Modbus TCP library for legacy systems
+aiohttp>=3.8.0             # Async HTTP for high-performance API calls
+geopy>=2.2.0               # Geographic distance calculations
+
+# Data Processing
+pandas>=1.5.0              # Data manipulation and analysis
+numpy>=1.23.0              # Numerical operations
+
+# System & Logging
+python-dotenv>=0.20.0      # Environment variable management
+colorlog>=6.7.0            # Colored logging output
+
+# Web Dashboard (optional)
+flask>=2.2.0               # Web framework for dashboard
+flask-cors>=3.0.10         # CORS support for dashboard
+flask-socketio>=5.2.0      # WebSocket support for real-time updates
+
+# Database (optional)
+psycopg2-binary>=2.9.0     # PostgreSQL support
+SQLAlchemy>=2.0.0          # ORM for database operations
+
+# Testing
+pytest>=7.2.0              # Testing framework
+pytest-asyncio>=0.20.0     # Async test support
+responses>=0.22.0          # Mock HTTP responses
+
+# Development Tools
+black>=22.12.0             # Code formatter
+pylint>=2.15.0             # Code linter
+mypy>=0.991                # Static type checker
+
+# Documentation
+sphinx>=5.3.0              # Documentation generator
+sphinx-rtd-theme>=1.1.0    # ReadTheDocs theme
+
+# Optional for advanced features
+redis>=4.3.0               # Redis caching (optional)
+pydantic>=1.9.0            # Data validation
+APScheduler>=3.10.0        # Job scheduling
